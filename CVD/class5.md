@@ -1,0 +1,72 @@
+### Image Matching and Motion Estimation 图像匹配和运动估计
+- Image Matching
+    - 图像层面
+        - 图像的梯度？？？
+            - I？？？
+            - 二维向量
+    - 图像内部特征匹配
+    - 目标识别
+    - 三维重建
+    - 步骤
+        - Detection 检测特征点
+            - Want uniqueness
+            - 在点的周围构造一个小的窗口，随意动，窗口的内容改变
+            - 图像的像素的梯度的分布和方向
+                - 方差
+                - 二维的方差 - 协方差矩阵
+                - 主成分分析
+                    - 协方差矩阵的特征值分解
+                    - 这里的第一个特征向量指向最分散的方向，特征值是这个方向上的方差。
+                    - 特征向量和特征值会不一样 
+                    ![alt text](image-18.png)
+                    ![alt text](image-19.png)
+                - 图像的梯度求解，做两次卷积
+                - Harris operator
+                    - f 称为jiaodian响应
+                ![alt text](image-20.png)
+                - nonmaximum suppression 找到最大值
+            - 如何保证找到的特征点是可重复的
+                - 对应像素上的f值是相同的 
+            - Harris corner detector: Invariance properties-- photometric transformation
+                - 亮度变化，比如$I = aI + b$
+                - b不会影响，a会影响f值
+            - Partially invariant to affine intensity change
+                - 平移，旋转不会影响f值
+            - Scaling
+                - 图像的缩放
+                - 和窗口的大小有关，覆盖的区域
+                - Corner response is invariant to translation
+                - Automatic Scale Selection
+                    - 变换窗口的大小，f值会出现极大值，对应的窗口大小称为角点的尺度
+                    - 缩放会改变尺度，但是不会改变f值
+                    - 对每一个角点，选取其尺度作为窗口大小
+                    - 固定窗口大小，缩放图片，计算f值，选取最大的f值作为最后的f值
+                        - 称为图像金字塔
+            - Blob detector - 斑点检测
+                - 函数的Laplacian代表二阶导的大小
+                - Laplacian of Gaussian Filter - LOG检测器
+                - 卷积核是高斯函数的Laplacian
+                - DOG检测器 - Difference of Gaussian
+                    - 用DOG近似LOG，使计算更高效，了解概念
+                - 15：40
+        - Description 特征点的描述
+            - 构造一个描述词 - 向量
+            - 描述图像块
+            - 好的描述词也需要不变性
+            - SIFT descriptor
+                - 用梯度直方图（离散的）作为描述词
+                - 对亮度具有不变性
+                - 对旋转不具有不变性
+                    - 做归一化，以最大的（最多的方向）作为直方图的起点
+                - SIFT需要与Harris,LOG,DOG结合使用。
+### Matching
+- Feature matching
+    - 特征点匹配
+    - Feature distance
+    - Ratio test
+        - 出现重复性纹理，歧义性
+        - Ratio test
+            - 比值越接近1，则找到的匹配不可靠，具有歧义性
+            - 比值越小，说明匹配越可靠。
+        - find mutual nearest neighbors
+            - 可靠的匹配应同时满足相互是最近邻。

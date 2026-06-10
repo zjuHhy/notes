@@ -1,0 +1,117 @@
+- Geometric image formation. 几何图像生成
+- Vanishing points
+    - 灭点
+    - 平行线的灭点是相同的
+    - 从相机的中心出发经过灭点的直线平行于线
+    ![alt text](image-10.png)
+    - 三维的线与像平面平行，则灭点在无穷远处。
+    - Vanishing line
+        - 二维空间中的灭线对应三维空间中的平面。
+        - vanishing point组成的集合
+        - 平面相对于相机的朝向
+        ![alt text](image-11.png)
+- Perspective distortion - 透视失真
+    - 由透视投影本身造成的
+    - 拍摄建筑
+
+- Radial distortion - 镜像失真
+    - 不符合透视投影关系
+    - 与镜头有关
+    - 像素位置变化公式如下
+    ![alt text](image-12.png)
+    - 弯曲的地平线 - 广角 - 桶形畸变
+    - 长焦 - 整形畸变
+
+- Orthographic projection - 正交投影
+    - 物点作垂线到像平面
+    - 直接去掉z坐标
+
+- Photometric image formation. 色彩图像生成
+- 快门
+    - 曝光，让光到达感光元件
+    - 曝光时间 - 快门速度
+        - 时间过长 - 过曝，模糊
+        - 长快门 + 小光圈 - 防止过曝
+    - Rolling shutter effect
+- Color sensing in camera
+    - 光线的波长 = 颜色
+    - RGB值代表颜色
+        - R,G,B各有一个值
+    - HSV色彩空间
+        - Hue代表颜色
+        - Saturation代表饱和度
+        - Value代表强度
+        - 对颜色的表示更加直接
+    - RGB与HSV有固定的转换公式
+    - Images in Python
+        - 三维数组 RGB
+        ![alt text](image-13.png)
+    - Practical Color Sensing: Bayer filter
+        - 贝尔滤波器
+            - 不同颜色的滤镜，记录不同位置的对应颜色
+            - 每个单元只能放置一种颜色滤镜
+            - 绿色滤镜更多
+    - Shading - 了解
+- Image processing
+    - 对比度
+        - 最亮点与最暗点的差别
+        - 对比度曲线
+            - 对像素的亮度（灰度值）变换函数
+            - S形曲线 - 提高对比度
+    - Blur - 滤波
+    - Sharpen - 锐化 - 高频增强
+    - Edge detection - 边缘检测 - 检测高频
+    - 高频 - 变化快的
+    - 低频 - 变化慢的
+    - Convolution 卷积/滤波
+        - 卷积核
+        - 两个函数卷积得到新的函数
+        - Padding - 卷积过程中数据的扩张
+    - Gaussian blur
+        - 高斯函数
+    - 滤波器案例
+        - 检测图像的边缘
+        ![alt text](image-14.png)
+    - Bilateral filter
+        - 图像去噪/磨皮
+        - 局部模糊+锐利边缘
+        - 在不同的区域是应用不同的滤波器
+- Image resizing
+    - 像素尺寸，物理尺寸，分辨率
+    - 分辨率 /PPI  - pixels/inch
+        - 1 inch 对应像素的数目
+    - Sampling - 采样
+        - reduce image size - down-sampling
+        - down-sampling会出现走样的情况
+        - Aliasing - 走样
+            - Signals are changing too fast but sampled too slow
+    - Fourier transform
+        - represent a function as a weighted sum of sines and cosines
+        - 傅里叶系数
+        ![alt text](image-15.png)
+        - 脉冲信号
+        - 卷积定理
+            - 空间域上两个信号的卷积等价于频域两个信号的傅里叶变换的乘积。反过来亦等价。
+        - Box filter 低频滤波器
+        Wider kernel = lower frequency
+        - 发生混蝶，无法恢复到原本的函数。
+        - Nyquist-Shannon theorem
+            - The signal can be perfectly reconstructed if sampled with a frequency larger than 2𝑓0
+- reduce aliasing 
+    - increase sampling rate
+    - Anti-aliasing
+        - Filtering out high frequendcies before sampling - 过滤掉部分高频使图像变得模糊再降采样
+
+- Image magnification
+    - Nearest-neighbour interpolation - 最近邻差值
+        - 不连续，不光滑
+    - 线性差值
+        - 连续，不光滑
+    - Cubic 差值 - 三次多项式
+        - 连续，光滑
+    - Bilinear Interpolation
+    - Super-Resolution 超分辨率
+    - Seam Carving算法 接缝雕刻
+        - 边缘采样
+        - 动态规划求最短路径
+    - enlarge an image

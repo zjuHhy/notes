@@ -1,0 +1,131 @@
+- LRU
+    - Evict the least recently accessed block
+    - Need to keep track of access ordering of blocks
+    - 近似
+        - PLRU
+        - PLRU Replacement Way Selection
+            - 用7 bits选择evict的cache
+        - PLRU Bits Updating Rule
+            - 转换 控制自己被清空的bits,以保证近期不会被清空。
+        ![alt text](image.png)
+    - LRU 经典失败案例
+        - 比way数多一个的block的循环访问，导致 0 hit rate
+        - 假设 4 路组相连，A,B,C,D,E 5个地址映射到同一个组，则任何一个块在被下次访问前，刚刚好被替换出去，hit rate = 0
+    - 基本采用 LRU + Random 混合的替换策略
+    - 优化的替换策略
+        - Belady's OPT
+        - 替换未来最远被程序使用的block
+- Write policy - CPU缓存处理写缺失的策略
+    - write allocate
+        - 先将内存块从内存读取到cache中，然后再在cache中执行写操作
+    - write no allocate
+        - 不把该块取到cache中，直接把写操作发送到下级存储中，缓存内容保持不变
+    - write back
+        - CPU 写命中时，只更新cache，不立即写内存，并将该块标记为dirty,等待这个缓存行将来要被替换出去时，才把整个block写回内存
+        - 缓存和内存不一致
+    - write through
+        - CPU 执行写操作时，同时更新cache和内存
+        - 缓存和内存一致
+- Instruction vs Data caches
+    - 分开还是组合？
+    - 现代CPU 在cache架构中
+        - First level
+            - 分开
+        - Higher level
+            - 组合
+- Cache misses
+    - Compulsory miss
+        - 第一次访问一个地址，经常导致miss
+    - Capacity miss
+        - cache 的容量太小了
+        - Ulitize cache space better:keep cache blocks that will be referenced
+    - Conflict miss
+        - 除了上述两种的其他miss
+        - 一般是由于组相联度数不够
+        - other ways to get more associativity without making cache associative
+            - Better,randomized indexing
+            - Software hints
+- Cache performance
+    - tradeoff
+    - Cache size
+    - Block size
+    - Associativity
+    - Replacement policy
+    - Insertion/Placement policy
+- Cache in Multi-Core CPU
+    - Shared vs. private caches
+    - ...
+    - Coherence 相干性
+        - 关注单个内存地址的值是否一致
+        - 关于来自不同处理器对同一内存位置操作的顺序
+        - Local ordering of accesses to each cache block
+    - Consistency 一致性
+        - 关注多个内存地址操作的全局可见顺序
+        - 关于不同处理器的所有内存操作的顺序
+        - Global ordering of accesses to all memory locations
+- Cache coherence
+    - 多个核心在任何核心对某个内存地址写入值后，都具有该值的一致状态
+    - 单核写读，双核读写，双核先后写
+    - Cache Interconnect
+        - cores communicate with each other.
+        - Bus
+            - One valid at a time
+            - typically used by snooping
+            - 所有处理器 cache 和内存控制器都挂载在同一条共享的物理总线上。当一个核心要读/写某地址时，它会先获得总线控制权，然后将请求广播出去。所有其他核心的 cache 控制器持续监听（Snooping）总线上的地址，检查自己是否持有该行的副本，并根据协议状态（MESI/MOESI等）做出响应。
+        - Switch
+            - peer-to-peer communication
+            - typically used by directory
+            - 通常与目录协议（Directory-based Protocol）配合使用。每个地址由分布在各处（如内存控制器旁）的目录项记录其共享/独占状态和哪些缓存持有副本。当缓存未命中时，处理器向目录发出点对点请求，目录查找后向目标缓存发送精准的干预/作废消息，不打扰无关核心。
+            - 消息不广播，而是在交换节点中进行路由和转发。
+    - Cache Updating Policy
+        - Update Protocol
+            - 
+        - Invalidate Protocol
+            - 
+    - MSI protocol
+        - cache states:M,S,I
+        - Core 发起影响cache states 和 bus action, bus action 进一步影响其他 cache states，cache 发出 responses
+        - ![alt text](image-5.png)
+    - MESI protocol
+        - ![alt text](image-1.png)
+    - 协议区别
+        - E Exclusive-数据只存在于当前缓存，且与主存一致（干净且独占）
+        - ![alt text](image-2.png)
+        - E 状态解决了什么问题
+            - 减少了不必要的总线事务
+            - ![alt text](image-3.png) 
+        - 状态转换的关键差异
+            - ![alt text](image-4.png)
+        - MSI 协议把所有“干净”数据块都当作可能共享（S），导致即使独占时写操作也要发总线事务；MESI 协议通过增加 E 状态明确标识“干净且独占”，从而让处理器在独占写时可以直接静默升级，大幅降低了对总线的不必要占用，提高了性能和可扩展性。
+    - Snoop Based Cache Coherence
+        - Cache Snoop Protocol
+        - Bus-based,each bus action broadcasts on the bus,one action at a time
+        - 单个核心的操作会通过bus发给所有核心，进行全局更新
+        - 串行操作，广播
+    - Directory
+        - 一个逻辑上的中心目录跟踪每个缓存块副本所在的位置
+        - Coherence 需要单点序列化
+        - 序列化位置可以因每个区块而异
+            - 不同block并行？
+        - Regarding a cache block
+            - Home node
+            - Local node: 发起 read/write操作的节点
+            - Remote node
+- Multi-threaded Program
+    - critical section
+        - Hello ZJU
+    - Sequential Consistency
+        - 满足一致性
+    - Total Store Order - x86
+        - Sequential Consistency + Store buffer
+        - 不满足 Store-load
+        - 会导致一些错误
+    - Partial store order
+        - = Total store order + Write coalescing
+        - write coalescing: merge writes to the same cache line inside the write buffer to save memory bandwidth
+        - 不满足 store-store, store-load
+    - GPU 
+        - 啥也不满足
+        - Cache consistency Issue
+            - Each SM(shared memory) writes data to its L1 cache,which does not affect shared L2 cache immediately
+            - 有时候需要用特殊的指令，以写穿到 global memory以保证正确性

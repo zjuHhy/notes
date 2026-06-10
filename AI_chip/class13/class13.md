@@ -1,0 +1,13 @@
+### AI Framework
+- Mindspore, Pytorch ....
+- 关键技术
+    - 自动并行
+        - ![alt text](image.png)
+    - 二阶优化
+        - ![alt text](image-1.png)
+    - 动静态图结合
+        - ![alt text](image-2.png)
+    - AI+ 科学计算
+        - 核心问题为微分方程的计算
+        - 通过AI降低解方程的时间
+        - ![alt text](image-3.png)

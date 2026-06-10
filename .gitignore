@@ -1,0 +1,16 @@
+site/
+.cache/
+__pycache__/
+.venv/
+docs/
+.vscode/
+
+# Local/private notes that should not be published to the public repo.
+Caches/
+token.md
+/*.md
+!/README.md
+
+# Root-level scratch files are not part of the notebook source.
+/*.py
+/*.png

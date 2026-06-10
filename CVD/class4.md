@@ -1,0 +1,53 @@
+### Model Fitting and Optimization
+- Model Fitting - 模型拟合
+    - 最小化模型和观测值的MSE值
+    - MSE - Mean Square Error
+        - minimize the MSE
+    - 最大似然估计
+
+- Numerical methods
+    - ![alt text](image-17.png)
+    - linear MSE 分量之差的平方和
+    - 泰勒展开
+        - 把复杂的函数转换为多项式
+    - 最速梯度下降法
+        - 方向是梯度的反方向
+    - Backtracking算法
+        - 初始化大步长，减小知道满足某种条件
+    - 牛顿法
+        - 到最后，收敛很快
+        - 计算量太大
+    - 高斯牛顿法
+        - R范数
+    - LM算法
+        - 介于高斯牛顿法和梯度下降法之间
+        - 二阶优化算法
+
+- Robust estimatioon 鲁棒估计
+    - Inlier: obey the model assumption
+    - Outlier: 脏数据
+        - 会使最小二乘法(MSE)失效
+        - 减小outlier的影响
+            - 更换损失函数(L_1, Huber)
+                - L_1 loss 绝对值求和， Huber loss (L1 loss和L2 loss的组合)。They are called robust functions
+            - RANSAC - Random Sample Concensus
+                - the most powerful to reduce outlier
+                - 随机采样两个点，做直线
+                - 设置阈值，计算阈值内点的个数
+                - 以个数最大的直线作为拟合结果
+                - 用阈值内的点进行二次拟合，相当于去除outlier。
+                - 适用于参数量比较少的情况。
+    - 过拟合和欠拟合
+        - 观测的数据有误差
+- ill-posed problem 病态问题
+    - 当优化问题没有唯一解时
+    - 说明假设的模型复杂度太高
+    - 解决方法
+        - L2 regular
+            - L2 norm
+        - 加约束
+        - 正则项
+        - 在优化的时候，直接加到表达式中，则一定会有唯一解
+        - L1 regular
+            - L1 norm
+            - 高维空间等高线大概率会切在坐标轴上，说明解的某些参数为0，说明模型参数稀疏化。

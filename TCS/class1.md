@@ -1,0 +1,7 @@
+- Introduction of Theoretical Computer Science, Boaz Barak
+    - 内容变化较大
+    - 作业 - 20%
+        - 手写，英文
+        - 作业中出现的定理和定义也属于考察范围
+    - 测验 - 20%
+    - 期末 - 60%

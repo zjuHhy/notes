@@ -1,0 +1,18 @@
+### 划重点
+- class2
+    - 比较重要
+    - 基本概念
+    - FOV
+        - FOV also depends on sensor size
+    - 光圈
+    - F-number
+        - f/D(光圈直径)
+    - 失焦
+        - 光斑的大小
+    - 景深
+        - 理解概念
+        - 影响因素
+    - How to blur the background
+    - 透视投影
+        - 透视变换公式
+    - 成像模型的变换公式

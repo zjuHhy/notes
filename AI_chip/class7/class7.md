@@ -1,0 +1,119 @@
+### GPU Optimization
+- GPU memories
+    - Global Memory - 80GB
+        - 带宽 - 3 TB/s
+    - L2 Cache - 50MB
+        - 带宽 - 9 TB/s
+    - A100 features
+        - 从L2到SMEM，直接跳过了L1和RF（Register File）,more efficient Tensor Cores reduce shared memory(SMEM) loads.
+        - ![alt text](image.png)
+
+- CUDA Variable Types
+    - Memory hierarchy in CUDA Programs
+- DRAM
+    - 每个channel 插一个 DDR
+    - Row Buffer
+        - ![alt text](image-1.png)
+        - Row Buffer HIT
+        - 如果Dismiss,需要将Row buffer中的数据读回原位置，将新的Row数据读到Row buffer，开销很大
+- Long Global Memory Access Latency
+    - How to optimize global memory access
+        - Multi-threading
+        - Memory Coalescing
+        - Shared Memory
+    - FGMT 
+        - Fine-grained Multi threading
+        - can hide long latency operations
+        - Occupancy：ratio of active warps to the maximum number of warps per GPU Core
+        - 占比越大越能抵消long latency
+    - 10:40 左右
+    - Memory Coalescing
+        - warp 中的所有threads访问连续的地址，所有访问可以被合并为一次内存访问
+        - When threads in the same warp access consecutive memory locations in the same burst, the accesses can be combined and served by one burst.
+        - Only one DRAM transaction is needed
+        - ![alt text](image-2.png)
+        - 按列访问才是Memory Coalescing
+        - EX
+            - 先访问了M0,0, M0,1, M0,2 , M0,3
+            - Warp访问的地址是不连续的
+            - ![alt text](image-3.png)
+            - 这样才是连续的
+            - ![alt text](image-4.png)
+            - SIMT Memory Access
+            - ![alt text](image-5.png)
+    - Memory divergence
+        -  warp 中的所有threads访问不连续的地址
+        - Multiple mem transactions
+    - Shared Memory
+        - Shared memory is a banked memory
+        - Each bank can service one address per cycle
+        - NVIDIA GPUS has 32 banks
+            - Bank index = Address % 32
+        - Warp has 32 threads
+        - Bank conflicts
+            - 在一个warp内，threads想要访问同一个bank
+            - ![alt text](image-6.png)
+        - Bank conflicts are only possible within a warp
+            - No bank conflicts between different warps
+            - Why：共享内存的请求是以warp为单位同时发出的。不同warp之间在时间上是错开的，所以不存在冲突的可能。
+- Data reuse
+    - ![alt text](image-7.png)
+    - Tiling 分块/ Blocking
+        - ![alt text](image-8.png)
+        - ![alt text](image-9.png)
+    - 在矩阵乘法 C = A * B 中，计算单个元素 C[i][j] 需要遍历 A 的第 i 行和 B 的第 j 列：
+        - 朴素算法：最内层循环反复跨越整个矩阵读取数据，导致大量的 Cache Miss。
+        - Tiling 思路：把大矩阵切成能塞进 L1/L2 Cache 或 GPU 共享内存 的小方块。在小方块内部完成所有相关计算后，才加载下一块。加载一次，多次使用。
+    - 如果不分块，B 的列访问极差（步长大），且大矩阵 K 维度长，A 和 B 的数据很快会冲刷掉 Cache。
+    - Tiling in CUDA
+        - 在 CUDA 编程中，Tiling 不仅是 CPU Cache 的优化手段，更是使用共享内存的强制前提。
+        - 步骤：每个 Thread Block 协作将 A 和 B 的一个 Tile 从全局内存（DRAM）拖入片上共享内存。
+        - 目的：让一个 Block 内的所有 Warp 反复咀嚼共享内存里的 Tile 数据，直到这块数据彻底没用为止，再换下一块。
+
+- Synchronization Function
+    - void _syncthreads();
+    - Synchronizes all threads in a block.
+    - 当block中的所有threads运行到此，execution resumes normally
+    - 用来avoid RAW/WAR/WAW hazards when accessing shared or global memory
+
+- Tiled Matrix Multiplication
+    - Achieve better on-chip RAM locality by computing on smaller tiles or blocks that fit in the RAMS
+    - 按块计算 矩阵乘法
+
+- Tiled 矩阵乘法
+    - S1：按Tile读到共享内存中(所有thread load完再进行下一步)
+    - S2: Each thread computes its partial sum from the tiles in shared memory(所有thread计算完再进行下一步)
+    - accumulate the second and the third tile.
+    ![alt text](image-10.png)
+    ![alt text](image-11.png)
+    ![alt text](image-12.png)
+
+- SIMT Efficiency
+    - Divergency
+        - 一个warp中的threads可以有条件控制flow insts,可以执行不同的控制流路径
+        - Branch divergence occurs when threads inside warps branch to different execution paths
+        ![alt text](image-13.png)
+    - Atomic Operations
+        - CUDA提供原子操作
+        - 可以实现多个threads之间共享内存的同步更新
+        - Use atomic operations to prevent data races when more than one thread need to update the same memory location
+        - ![alt text](image-14.png)
+        - Atomic conflicts
+            - 并行变串行
+            - ![alt text](image-15.png)
+        - Image Histogram
+    - CPU-GPU Transfer
+        - CUDA streams
+            - 部分通信完就计算
+            - D input data instances
+            - B blocks
+            - ![alt text](image-16.png)
+- GPU评价
+    - 内部带宽 1958GB/s
+    - 但是CPU和GPU之间的交流带宽只有 32GB/s,差距很大
+    - 并行算法
+        - 访存和计算量都会增多
+        - 更好地使用硬件的并行度
+    - NVIDIA's success Transparent Scalability
+        - Hardware is free to schedule thread blocks
+        - The CUDA code stays the same and enjoys performance improvement while GPU hardware envolves.

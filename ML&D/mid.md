@@ -1,0 +1,50 @@
+### Mid term review
+- Foundations
+    - 概率
+        - 独立事件：两者本身毫无关系 P(A \cap B) = P(A)P(B)
+        - 互斥事件：两者不可能同时发生 \Union x_i = \sigma x_i
+        - 概率密度函数
+            - 区间的概率 > 0
+            - 单点的概率 = 0
+        - CDF 概率累计 F_X(t) = P(X <= t)
+    - 条件概率和联合概率
+        - P（x,y） = P(Y|X)P(X) =  P(X|Y)P(Y)
+        - P(x) = \sigma_y P(x,y) = 积分 P(x,y)dy
+    - 相关系数
+        - ![alt text](image.png)
+    - 贝叶斯公式
+        - 先验概率 P(A)
+        - 目的 p(A|B) 后验概率
+        - P(B|A) likelihood
+    - 全概率公式
+        - ![alt text](image-1.png)
+    - MLE - 最大似然估计
+        - 找到最能让当前观测数据出现的参数值
+    - MAP - 最大后验估计
+        - 已有观测数据，找到能使参数的后验概率最大的参数值（即在看到数据后，参数最可能的取值）
+    - Bayes - 贝叶斯
+    ![alt text](image-2.png)
+- Classical models
+    - Naive Bayes
+        - choose class c that best explains the observed features x
+        - ![alt text](image-3.png)
+        - training
+        ![alt text](image-4.png)
+    - Naive Bayes Prediction
+        - 如何判断新的样例的类别
+        - ![alt text](image-5.png)
+    - 监督学习和无监督学习
+        - ![alt text](image-6.png)
+    - 分类和回归是监督的
+    - 聚类是无监督的
+    - 分类
+        - confusion matrix
+        ![alt text](image-7.png)
+    - 回归
+        - 预测一个连续值，一个实数
+        - ![alt text](image-8.png)
+        - MSE 对应 高斯噪声
+        - MAE 对应 拉普拉斯噪声
+    - 聚类
+        - k-means 均值聚类
+        - ![alt text](image-9.png)

@@ -1,0 +1,810 @@
+### Review
+- Chapter 2 - Image formation
+    - 重要
+    - 相机模型
+    - 小孔成像模型
+    - 所有概念
+        - 镜头 - lens - 透镜
+            - 保持实物和图像上的点一一对应，并汇聚更多光线。
+            - 1/i + 1/o = 1/f
+        - 高斯成像
+        - 图像的放大率
+            - 受影响因素：f焦距
+            - m = h_i/h_o = i/o
+            - 当物距趋向无穷，像距等于焦距
+        - FOV
+            - 视场角
+            - 倒8字模型
+            - 与角度有关
+            - 正比于底片的大小，反比于焦距
+        - Sensor size - 底片大小
+        - 光圈大小 - D
+            - 通过调节光圈大小调节图像亮度
+        - F-number
+            - F数 N = f/D
+            - D = f/N
+        - 失焦
+            - 当f,o固定,i固定，只有在固定的像距上才会出现清晰的图像。
+            - 光斑大小的影响因素
+                - 弥散圆直径设为b
+                - b = D/i' \cdots |i-i'|
+                - b/D = |i-i'|/i'
+                - b正比于D，正比于1/N
+        - 景深
+            - Depth of field
+            - 虽然有了弥散圆与defocus的概念，但是我们可能会疑惑生活中的照片并非仅有一个深度才是清晰的，这是因为图像并非连续的，而是由一个个方格（像素）构成的，当弥散圆落在一个像素内时，它表现出来也是清晰的，这就引入了景深的概念：
+            - 光斑的大小在像素之内
+            - 与哪些因素有关
+                - DOF = O2-O1
+                - o,f,N,c
+                - 增加
+                    - N（F-number）
+                    - c - 最大弥散圆直径 - Pixel szie
+                    - o - 物距
+                - 减小
+                    - f 焦距
+        - How to blur the background
+            - 减小DOF
+    - Geomatric image formation
+        - 几何图像生成
+        - 小孔成像模型 - 透视投影
+            - perspective projection
+        ![alt text](image-30.png)
+        - 公式的含义
+            - p = [u,v] = [fx/z,fy/z]
+        - 齐次坐标
+            - 为什么需要
+                - 透视投影可以变换为矩阵变换加齐次除法
+                - 为了将非线性的投影和移动操作，伪装成高维空间里的线性矩阵乘法
+            - 齐次坐标下透视投影的公式
+        - 成像模型变换的公式
+        - Perspective Projection
+            - 什么在保持，什么在变换
+            - 直线仍然是直线，但是长度和角度不再保持
+            - 垂直于光轴 / 平行于相面的平行线投影后还是平行线
+        - vanishing point
+            - 任何不平行于相面的平行线投影后不再平行，会汇聚到一个点上，这个点就是消失点
+            - 三维空间中一组平行的线在二维图像中的交点，与相机中心的连线代表三维空间中同方向的光线的方向
+            - 如果消失点在图像内偏上，说明相机是向下倾斜的。
+            - 记住图
+            ![alt text](image-39.png)
+            - 灭点的位置可能在图像外面或无穷远处，无穷远处说明在图像内还是平行的。
+        - vanishing line
+            - 灭点的集合
+            - 三维空间的平面在二维空间的投影
+            - 一组平面在二维图像中汇聚的线
+            - 线的方向是平面的方向
+        - Perspective distortion
+            - 透视投影会产生畸变
+                - 原物体中平行的线在图像中不再平行。
+                - 物体不同部分距离相机的远近比例失调。
+                - 这是当拍摄距离很近或拍摄角度极端时，透视投影带来的夸张视觉现象。
+            - 径向畸变的原因 - 不属于透视畸变
+                - 镜头/透镜的形状不是完美的
+                    - 非线性畸变 - 多项式表示
+                - 表现为直线变为曲线
+            - 径向畸变的类型
+                - 枕型畸变
+                    - 长焦易发生
+                - 桶型畸变
+                    - 短焦易发生
+        - Orthographic projection 不考
+    - Photometric image formation
+        - 光度图像生成
+        - 快门
+            - shutter
+            - ![alt text](image-40.png)
+            - 曝光时间取决于快门的速度
+            - 像素值等于曝光时间内光强的积分
+        - Rolling shutter effect
+            - 卷帘快门效应
+            - 理论上的曝光应该是全局曝光，一次完成成像，但是这需要良好的机械结构，受此限制，很多时候采用卷帘快门，逐行曝光，这就导致了每一行得到的图像是不同时刻的，这就是卷帘快门效应。（螺旋桨）
+        - RGB,HSV
+            - RGB
+                - 人眼对三种颜色RGB的敏感程度是不一样的，在单色中，人眼对红色最不敏感，蓝色最敏感，所以RGB颜色空间均匀性较差。
+            - HSV
+                - 比RGB更接近人们对彩色的感知。
+                - 色调
+                - 饱和度
+                    - 0 表示白色
+                - 亮度
+                    - 0 表示黑色
+        - Images in Python
+            - 图像表示为三维矩阵
+            - 假设有一个NxM的RGB图像
+                - NxMx3
+        - Bayer filter - 拜尔滤镜
+            - 色彩感应装置
+                - 在一块滤镜上设置不同颜色
+            - 对于彩色图像，需要采集多种基本的颜色，最简单的方法是用滤镜的方法，红色滤镜透过红色波长的光etc. 如果要采集RGB三种颜色，则需要三种滤镜，价格昂贵。而拜尔滤镜(Bayre Filter)在一块滤镜上设置不同颜色，由于人眼对绿色比较敏感，因此绿色较多
+        - ![alt text](image-31.png)
+            - 之后内容不考
+            - Shading 的本质是：根据光照模型、材质属性和几何信息，计算出物体表面每个可见点（像素）的颜色值的过程。
+- Chapter 3 - Image processing
+    - 调整对比度，拉曲线，对应的效果
+        - contrast - 对比度 - 最亮的部分与最暗的部分的比值
+        - 拉曲线指的是 Increasing contrast with "S curve"
+            - 亮度越大就调的越高。在对角线上代表这个点的亮度不变。
+    - Edge detetion
+        - 模糊
+            - 抹去细节，保留大体
+            - 抑制图像中的高频噪声和细节，使图像平滑。
+            - 原始图像经过低通滤波
+                - 只允许图像中缓慢变化的低频成分（大块颜色区域）通过，阻止快速变化的高频成分（边缘、噪声、纹理）通过。
+        - 锐化
+            - 增强图像中物体的边缘和纹理，使图像看起来更清晰、更“锐利”。
+            - 锐化图像 = 原始图像 + k * (原始图像 - 模糊图像)
+                - (原始图像 - 模糊图像) 就是被模糊滤掉的高频细节（边缘）
+        - 边缘提取
+            - 锐化的极端形式，只保留高频细节，完全丢弃平滑区域。
+            - 找出图像中亮度、颜色或纹理发生剧烈变化的像素点，并将其标记出来，形成物体的轮廓线。
+            - 高通滤波
+                - 只保留图像中快速变化的高频成分（边缘），完全去除平缓变化的低频成分（平滑区域）。
+    - 卷积
+        - convolution
+    - padding
+        - 经过卷积操作之后得到的图像size会变小，为了得到大小相同的图像，我们选择在图像周围进行padding。
+    - blur
+    - Gaussian blur
+        - 高斯模糊是一种使用高斯函数作为权重核的线性低通滤波器。
+            - 目标：使图像平滑，减少噪声和细节。
+            - 关键特性：在有效平滑噪声的同时，能最大程度地保持边缘的自然过渡（相比于均值模糊），避免出现明显的“块状”模糊或“振铃”效应。
+        - 标准差越小，分布越尖锐，模糊越少
+    - ![alt text](image-32.png)
+        - 这个卷积核的作用？
+        - 锐化
+            - 突出中心，减少周围成分对它的影响，在卷积核中心为正，周围为负。
+    - ![alt text](image-33.png)
+        - 检测垂直边缘和水平边缘
+    - 双边滤波器不考
+    - Image sampling
+        - 采样就是给定一个连续的函数，在不同的点求它的值，也可以认为，采样是把一个连续的函数离散化的过程。
+        - Revolution 
+            - 分辨率 = pixel/inch
+            - 像素尺寸和物理尺寸的比值
+        - image resizing
+            - change image size/resolution
+        - 降采样 - 缩小图像
+            - 很容易会出现失真
+            - 信号的失真或走样的原因
+                - 采样的频率太低，造成了信号在频谱的混叠
+            - 失真的原因
+            - 摩尔纹
+                - 采样的时候造成了信号的走样
+                - 摩尔纹就是对一个连续信号离散化后采样产生的，对于格子很小的衬衫会出现这个问题，一般大格子的衬衫不会出现这个问题。
+            - Aliasing - 混叠
+                - 由于采样引起的失真，根本原因是 Signals are changing too fast but sampled too slow
+        - 傅里叶变换
+            - 本质：用不同频率的正弦余弦函数的加权组合去近似任意信号
+        - 卷积定理
+            - Spatial Domain   -   Frequency Domain
+            - 两个函数在空间域中的卷积，等于它们在频域中各自傅里叶变换的乘积。 反之亦然，空间域的乘积等于各自傅里叶变换在频域的卷积。
+        - 低通滤波器
+            - 模糊图像，去除高频成分
+            - 高斯滤波器，均值滤波器
+        - 高通滤波器
+            - 保留高频
+            - 边缘检测器
+        - 在图像下采样的时候防止走样的方法
+            - 先过低通滤波器，再下采样
+    - Image magnification - 图像放大
+        - 上采样
+            - 增加分辨率
+            - Interpolation - 插值的方法
+                - 插值
+                    - 通过已知的点估计未知的点
+                - 最近邻插值
+                    - 不连续，不光滑
+                - 线性插值
+                    - 连续 - 不光滑
+                - 立方插值 - 三次
+                    - 连续且光滑
+                - 二维插值
+                    - Bilinear interpolation：在两个方向上做线性插值
+                    - Bicubic interpolation：在两个方向上做三次插值
+        - Seaming carving
+            - 拼接雕刻
+                - 利用动态规划高效地找到最小能量路径
+            - ![alt text](image-41.png)
+            - 这里的能量指的是每个像素的重要程度
+                - 比如说梯度
+
+- class 4
+    - Model fitting - 模型拟合
+        - 一个模型描述问题中输入和输出的关系
+        - 模型拟合
+            - 我们有一个先验的假设（数据符合哪种模型），然后从从数据集中预测出模型的参数（该方法通常被称为学习）
+        - MSE 是一种损失函数
+            - MSE=MLE with Gaussian noise assumption
+        - 最小二乘法的loss function - 优化的目标
+            - MSE
+        - 最小二乘法的统计解释不考
+    - 没有约束的Linear MSE有解析解
+        - A^TAx = A^Tb
+    - 其他最小二乘一般没有解析解
+        - 因此，需要数值优化的方法
+        - 比如梯度下降法，获得近似解。
+            - 基本流程
+                - 计算函数当前点的梯度方向
+                - 沿着负梯度方向更新参数
+                - 更新幅度取决于学习率/步长。
+            - 各种版本的梯度下降
+                - 区别在于
+                - 如何选择方向和步长
+                - 不同方法的特性
+                - 最速梯度下降
+                    - 下降的方向是梯度的负方向
+                    - 步长会动态变化
+                    - 优点
+                        - 实现简单
+                        - 在远离最优解时收敛速度快
+                    - 缺点
+                        - 靠近最小值时收敛得很慢
+                        - 浪费了许多计算
+                - 牛顿法
+                    - 做二阶泰勒展开
+                    - 相当于用二阶导去调整梯度下降的方向
+                    - 参数之差 = 一阶导除以二阶导
+                    - 优点
+                        - Fast convergence near the minimum
+                    - 缺点
+                        - Hessian requires a lot of computation
+                - 高斯牛顿法 - 近似牛顿法
+                    - 适用于非线性的最小二乘法
+                    - 不需要算二阶导
+                    - 展开的是残差向量，近似的方式是对里面的进行一阶展开，再取平方，近似二阶展开
+                    - 用J_R^TJ_R近似Hessian矩阵
+                    - 优点
+                        - Fast convergence 快速收敛
+                        - 不需要计算Hessian矩阵
+                    - 缺点
+                        - 如果J_R^TJ_R不可逆，算法会不稳定。
+                - LM算法
+                    - 因为J_R^TJ_R可能不可逆，我们的解决方式是加上一个正则项
+                    ![alt text](image-42.png)
+                - GD 只能找到局部最优解
+                - 凸优化一定能找到全局最优解
+    - Robust estimation
+        - 鲁棒估计
+        - Outliers
+            - 外点 - 内点
+            - 外点会使得最小二乘法受很大影响，它会过度放大偏离较大的误差，残差很大。
+        - 鲁棒估计
+            - 使用其他损失函数去替代MSE
+        - Robust function
+            - L1 loss
+                - 是残差绝对值的和，可以有效减少离群值对模型拟合的影响，但缺点在于零点不可导
+            - L2 loss
+                - MSE \cdot n
+            - Huber loss
+                - 使用分段函数，在拐点附近使用L2,远处使用L1
+        - RANSAC - Random Sample Consensus - 随机采样一致性
+            - 过程
+                - 首先我们知道拟合一条直线只需要两个点，因此首先随机找两个点拟合一条直线，然后检查有多少点符合该直线(只要点到直线的距离小于一定的阈值，就count++)，一直重复该过程，选择count最高的直线。
+                - 该方法能够work的原因就是outlier之间差别很大，相互之间很难达到一致；而inlier之间很容易一致，使得count更高。
+                ![alt text](image-43.png)
+            - 很重要
+        - 过拟合和欠拟合
+        - 正则化方法
+            - ill-posed problem
+                - 当解不唯一时，使用先验知识添加更多约束，比如说正则化项。
+            - L2 regulaztion
+                - Suppress redundant variables - 抑制冗余变量
+            - L1 regulaztion
+                - 使得x更稀疏
+
+- class 5 - Image Matching and Motion Estimation - 图像匹配与运动估计
+    - 图像匹配
+        - 过程
+            - 特征点检测
+            - 构建描述子
+            - 特征点匹配
+        - 特征点的检测
+            - 特征点需要满足独特性
+                - 如何衡量一个点的独特性
+                    - 构建像素窗口，移动观察梯度变化，利用PCA算法找到第一主成分和第二主成分，两者相互垂直
+        - 角点检测器
+            - 检测过程
+                - 计算每个点的协方差矩阵，计算特征值和特征向量
+                - 特征向量代表方向，特征值代表方差大小
+                - 根据特征值的大小，判断点属于 flat/edge/corner
+            - Harris角点检测器
+                - 为了方便计算，引入哈里斯算子(Harris operator)
+                    - 只有两个特征值都很大时函数值不为0(corner)，因此被称为corner response，公式如下
+                    - ![alt text](image-44.png)
+                - 具体过程
+                    - 1. Compute derivatives at each pixel
+                    - 2. Compute covariance matrix H in a Gaussian window around each pixel
+                    - 3. Compute corner response function f
+                    - 4. Threshold f 阈值过滤
+                        - 低于阈值的点被过滤
+                    - 5. Find local maxima of response function (nonmaximum suppression)
+                        - 找到局部最大值
+            - 性质
+                - 对于光学变换
+                    - 求导时intensity scaling a 无法消掉（I \to aI+b）
+                    - Harris detector is partially invariant to affine intensity change.
+                        - 对于仿射光学变换具有部分不变性。
+                - 对于几何变换
+                    - 平移
+                        - 具有不变性
+                    - 旋转
+                        - 具有不变性
+                    - 缩放
+                        - 不具有不变性
+                            - 随着图片的所发，如果窗口不变，那么f值也会变化。
+                        - 解决方法
+                            - 固定窗口的大小，改变图片的大小，形成一个图像的缩放金字塔，对于同一个特征点获得多个corner response，形成曲线，峰值即为合适的f值。
+            - 斑点检测器
+                - LOG & DOG
+                - LOG 
+                    - 由于Laplacian对噪声比较敏感
+                    - 先用高斯模糊平滑图像（去噪），然后计算二阶导数（拉普拉斯）
+                    - 在哪里？LOG可以先计算Guassian filter的拉普拉斯算子，然后再和原图像做卷积，卷积的结果也就是所说的响应值。响应值的局部极值点被判定为斑点所在处
+                    - 斑点有多大？对于尺度问题，采用类似Harris detector的方法，但是这里放缩的是LoG的σ。
+                        - 了判断斑点的大小，我们需要构建尺度空间（即使用不同标准差 $\sigma$ 的高斯核生成一系列 LoG 图像）。
+                        - 找到(x,y,\sigma)的响应的局部极值点
+                    ![alt text](image-45.png)
+                    ![alt text](image-46.png)
+
+                - DOG - Difference of Gaussian
+                    - 由于LOG的计算量大，我们使用两幅高斯模糊程度不同的图像直接相减。
+                    ![alt text](image-47.png)
+
+                - 拉普拉斯算子
+                    - 梯度的散度
+                    - 函数在各个自变量方向上的二阶导数之和。
+
+        - 特征点的描述 - 描述子
+            - SIFT - Scale Invariant Feature Transform
+                - 使用一个局部的图像区域的梯度分布作为描述子
+                    - 梯度方向分布在[0,2\pi],构建直方图，统计在2\pi的每个区间（例如十等分）有多少个像素，区间的个数即描述子的维度
+                - 性质
+                    - 平移
+                        - 具有不变性
+                    - 旋转
+                        - 归一化直方图
+                        - 旋转会改变梯度向量的方向，导致直方图循环平移。但这个情况很好处理：我们可以选中最大的分量放在第一个，使整个直方图平移对齐，称作直方图的归一化(朝向归一化)
+                    - 尺度/缩放 - scale
+                        - SIFT本身描述子是not invariant to scaling的(缩放后区域内的向量个数都发生了变化)，但其实SIFT是经过DoG处理过的，即在检测阶段已经确定了scale的大小，所以我们在提取描述子时就不用考虑scale的影响了。
+                - ![alt text](image-48.png)
+        - 匹配
+            - 最近邻匹配
+                - 现在我们找到了特征点，并且有了特征点的描述方法(描述子),现在我们要做的就是将对应的特征点匹配起来,简单的思路就是计算两个描述子向量之间的距离,并与距离最小的匹配.
+                - 但是当两张图有很相似的区域时，这种方法会造成有歧义的匹配，比如说栅栏。
+            - 消除错误的匹配的方法
+                - Ratio test
+                    - ![alt text](image-49.png)
+                - Mutual nearest neighbour - 互为最近邻
+                    - find mutual nearest neighbours 如果匹配正确的话
+                        - f1是f2在图一的最近邻
+                        - f2是f1在图二的最近邻
+    - 运动的估计
+        - LK 算法
+            - 基于三个假设
+                - small motion: points do not move very far
+                - brightness constancy: same point looks the same in every frame
+                    - 亮度恒常性：同一点在每一帧中看起来都是一样的
+                - spatial coherence: points move like their neighbours
+                    - 空间一致性：点的移动与其邻域的移动相似
+            - 推导过程不考
+            - 失败的情况
+                - the apecture problem
+                    - 当你通过一个受限的孔径（局部窗口）观察一个移动的边缘时，你只能观测到垂直于边缘方向的运动，而无法得知平行于边缘方向的运动。
+                    ![alt text](image-50.png)
+                - 假设条件被违背
+                    - Brightness constancy is not satisfied  亮度有剧烈变化
+                    - The motion is not small  运动太大
+                    - A point does not move like its neighbors 空间一致性不成立，遮挡边缘
+            - small motion assumption 违背的解决方法
+                - 如果给定两张图片，但是相对位移比较大，应该如何实现呢？降低分辨率，降低分辨率后运动也变小了。在低分辨率做 LK 算法，再放大回去。但是该方法的缺点就是在缩小图片的过程中会丢失信息，这样图像移动距离的精度就无法保证。这就涉及到计算机视觉中很重要的思想 Coarse-to-fine strategy 从粗到细的策略
+                - Coarse-to-fine
+                    - 从粗到细
+                    - ![alt text](image-51.png)
+                        - 得到初始位移 $u_{initial}$ 后，我们要对第一帧图像 $I_1$ 进行“变形”，使其尽可能贴近第二帧 $I_2$。
+
+- class6 图像的拼接
+    - Image filtering 改变像素值， Image wrapping 改变图像的形状 - 图像扭转
+    - 具体流程 of Image Stitching
+        - Detect feature points
+        - Feature matching
+        - Compute transformation matrix with RANSAC
+        - Fix image 1 and warp image 2（可能会做亮度的调整）
+    - 变换关系的种类与自由度
+        - Linear transformation - 平移变换
+            - 2 DOF
+        - 旋转变换
+            - 1 DOF  \theta
+        - 刚体变换
+            - 旋转 + 平移
+            - 3 DOF
+        - Similarity transformation
+            - 4 DOF
+        - Affine transformation - 仿射变换 - 线性变换（矩阵乘法）+ 平移
+            - 6 DOF
+        - Projective Transformation (Homography)
+            - 8 DOF
+    - Implementing image warping
+        - Forward warping
+            - 直接根据变换公式计算，但是坐标不一定是整数
+        - Inverse warpping
+            - 对于变换图像每一个需要找的像素点，去找变换前的坐标，如果坐标不在像素格点上，就使用周围的像素进行插值得到这个位置的像素值。
+    - 求解变换的参数
+        - 给定两张图片, 如何计算出变换矩阵?
+        - 先特征匹配
+            - 一对匹配点得到两个方程
+            - 求解某种变换需要几对匹配
+                - DOF
+        - 列方程求解
+            - 方程组求解未必有解析解
+                - ![alt text](image-52.png)
+        - RANSAC
+            - Idea
+                - All the inliers will agree with each other on the translation vector
+                - The outliers will disagree with each other
+                    - RANSAC only has guarantees if there are < 50% outliers
+            - 步骤
+                - ![alt text](image-53.png)
+                - 残差小于阈值为inliers,反之为outliers
+                - 在迭代结束后，利用所有被判定为“内点”的像素对，使用最小二乘法重新计算更精确的translation vector。
+            - 优点
+                - 鲁棒性好，适用于大量噪声
+                - 计算量小，速度快
+    - 经常会将图片投影到柱面上做拼接
+        - 为什么？
+            - 平面投影
+                - 最朴素的方法就是取最中间的图片作为参考，其它所有的图片与中间那张对齐，但这种方法会使得边缘图像的形变很明显。
+            - 相机的旋转在柱面上是平移
+            - 圆柱体在水平方向上是闭合的。通过柱面投影，你可以将一张接一张的图片贴在圆柱面上，最后首尾相接，形成一个完美的 $360^\circ$ 环形全景，且没有任何几何冲突，从而避免边缘图像的明显形变。
+                - 这样会导致累积误差，求解的时候加上一个约束，所有的平移加起来是 0。
+        - 公式不需要记
+
+- class 7 三维重建
+    - 从多张图片中重建相机的位姿和3D坐标
+    - camera model
+        - 相机是如何将三维坐标点映射到像素平面上的？
+    - camera calibration and pose estimation
+        - 如何计算相机在世界坐标系下的位置和方向？在已有图像的条件下？
+    - Structure from motion
+        - 如何从多张图片中重建3D模型？
+    - Camera model
+        - 过程
+            - 坐标系变换：从世界坐标系变换到相机坐标系
+            - 透视投影：将相机坐标系上的点投影到像平面上
+            - 成像平面转化为像素平面：完成透视投影后我们得到的坐标单位是长度单位(毫米，米等),但是计算机上表示坐标是以像素为基本单元的，这就需要我们进行一个转化。
+        - 从世界坐标系到相机坐标系
+            - 世界坐标系下的三维坐标乘以外参矩阵
+            - 外参$(R,c_w)$
+                - R是相机坐标系的坐标轴(向量)在世界坐标系下的坐标形成的矩阵
+                - c_w是相机坐标系的原点(相机中心)在世界坐标系下的坐标
+            - 外参矩阵
+                - ![alt text](image-54.png)
+                - M = 【R ，t 】
+                      【0 , 1 】
+        - 从相机坐标系到二维坐标
+            - 透视投影公式
+        - 成像平面转化为像素平面
+            - 将长度单维转换为像素单位
+                - m_x,m_y pixel density 像素密度 以pixel/mm 为单位 in x and y directions
+            - 转换坐标原点
+                - 成像平面的原点在相机光轴与平面的交点(一般在图像正中间),而我们一般把图像左上角作为像素平面的原点。
+            - 结合上述两步，得到相机的内参矩阵
+                - ![alt text](image-55.png)
+        - 得到总的投影矩阵P
+            - 外参矩阵乘以内参矩阵
+        - 整个过程以及对应的变换公式
+    - Camera model中的公式都需要记住
+    - Camera Calibration - 相机的标定
+        - 求解相机的内外参
+            - QR分解
+        - 有概念即可
+        - 具体公式不考
+    - Visual Localization Problem - 视觉定位
+        - 通过拍摄的照片确定相机的位置（相机的外参）
+        - 通过三维点和二维点的对应关系（特征匹配）列方程求解相机的参数
+        - 在内参已知的情况下，就会变成PnP问题
+            - P3P算法
+                - 要求有4对点的对应关系
+            - 对于PnP问题，我们有6个未知的参数，3个旋转，3个平移，因此该问题也称作6自由度位姿估计问题。由于一个点对对应两个方程，因此我们至少需要3个点对来求解PnP问题，除此之外，还需要一个额外的点来保证答案的唯一性(否则会有四个解)。
+    - SFM   
+        - 提供多张图（多视角场景），求解相机的位置和重建三维点的坐标
+        - 求解相机的外参
+        - Epipolar Geomatric
+            - given a few pairs of 2D correspondences，how to solve t and R
+            - 理解概念，以下参数
+            ![alt text](image-69.png) 
+            - Epipolar constraint - 极线约束
+            ![alt text](image-35.png)
+            - 记住图上公式，推导过程不需要
+            - Fundamental matric 公式记住
+            ![alt text](image-36.png)
+            - Essential matric
+            ![alt text](image-57.png)
+            - 多对匹配点列方程得到矩阵F，添加约束||f||^2 = 1
+                - 需要至少 8 对匹配（加上模长约束）
+            - 假设相机内参已知，则可以通过F得到矩阵E
+            - 对矩阵使用SVD得到相机外参t,R(相机位姿)
+                - t,R是两个相机坐标系的相对位置关系
+        - 相机姿态 Camera Pose Estimation
+            - 先特征匹配
+            - 再用Epipolar constraint列方程
+            - 解出Fundamental matric
+            - 通过矩阵分解得到相机的旋转和平移
+        - Triangulation 三角化
+            - 重建三维点云
+            - 不需要记公式
+            - 如果你已经知道了两台相机在世界坐标系中的位置和方向（位姿），并且它们都看到了同一个特征点，那么通过几何交汇，你就能确定这个点在三维空间中的具体位置。
+    - 多张图像做SFM - Multi-frame Structure from Motion
+        - 先拿两张使用前述方法重建
+        - 不断取出新的图像，根据已知条件计算相机位姿，可以得到新的三维点，并优化现有的点
+        - 使用Bundle Adjustment 进行优化(消除累积误差)
+        - Bundle adjustment - BA
+            - 对相机的参数和三维点的坐标一起做优化
+            - 在所有相机坐标系下优化所有点的重投影误差
+            - 目标函数
+                - 公式
+                    - ![alt text](image-58.png)
+                - 所有点的重投影误差
+                - 三维坐标根据成像模型投影到二维像素坐标，与检测到的关键点之间的距离
+
+- class 8 Depth estimation and 3D reconstruction(稠密重建)
+    - Depth sensing
+        - 深度值用灰度图来表示，深度值越大，灰度值越小。用 1/z 来表示灰度，离得越远值越小。这里的 z 是相机到物体的距离。
+        - 深度图的获取方式
+            - 主动深度感知
+                - 通过主动地向外传递信号来探测深度，比如激光雷达
+            - 被动深度感知
+                - 被动式的，传感器没有发出信号，只是接收信号，比如双目视觉，单目视觉。本章主要介绍视觉的双目深度估计。
+    - Stereo vision
+        - X_L^T F X_R = 0 - Line equation
+        - 对第一张图中的每一个像素点
+        - 找到第二张图中对应的对极线。
+        - 沿着这条线找到最相似的点
+        - 考虑最简单的情况：两个平行的像平面
+            - 这样子我们只需要搜索另一张图中同一高度的水平线即可，更加缩小了搜索的空间，提高效率！
+
+    - Stereo matching 立体匹配
+        - 视差的计算
+            - 视差（Disparity）指的是从两个不同的视角观察同一个物体时，该物体在两幅图像中投影位置的像素差异。
+            - Epipolar lines
+                - 两相机中心和三维点平面与像平面的交线
+            - ![alt text](image-59.png)
+        - 视差与深度之间的转换关系
+            - 假设像平面平行
+            - disparity = B * f / z(深度)
+            - 视差与深度成反比
+        - Stereo image rectification 立体图像校正
+            - 相机拍到的图像不满足上面的条件，我们的做法是把拍到的图片投影到一个满足上面条件的平面上，这个过程是两个单应变换（本质上就是调整相机的朝向，相机的中心是不变的），这样就简化到上面的情况。
+        - MRF/CRF不考
+        - 总结 :Stereo reconstruction pipeline
+            - Calibrate cameras 相机标定
+            - Rectify images 图像矫正
+            - Compute disparity 计算视差
+            - Estimate depth 估计深度
+        - baseline对立体匹配的影响
+            - 如果基线过小，则点的深度误差会比较大。 
+            - 如果基线过大，则一方面重合的区域比较小，另一方面两张图片的内容差别比较大，横向误差增大，视差越大，匹配就会越困难，比较难搜索到匹配的点。
+        - 结构光
+            - 对于没有纹理的区域(比如说镜面，金属表面)，立体匹配歧义性太强，无法进行深度估计。解决该问题的方法就是结构光。
+            - 相机的光影会给无纹理的区域打上光斑，属于主动方式的深度估计。
+    - MVS - Multi-View Stereo
+        - MVS 本质也是深度估计问题，但是是在多个视角下进行的，这样可以得到更多的信息，更精确的深度估计。
+        - 对于参考图像的每一个像素的每一个可能深度值，去计算重投影误差。我们得到的误差是个三维体素，长宽对应图像，高对应深度值个数，称作cost volumn
+        - 原理
+            - 基本思想：正确的深度会给出一致的投影 做法：对参考图中的每一个点的每一个深度计算误差，那么误差最小的深度就是正确的深度
+        - 如何高效地计算深度？
+    - PatchMatch
+        - 一个高效的匹配算法，一种提高效率的方法计算深度图
+        - 如果像素点 $P$ 找到了一个很好的匹配点，那么它相邻的像素点 $P+1$ 极大概率也会在那个匹配点的附近找到好结果。
+        ![alt text](image-61.png)
+    - 3D reconstruction pipeline
+        - 用前面的方法计算深度图
+        - 融合深度图到一个 3D 表面，得到一个稠密的点云
+        - 纹理映射，把纹理贴到这个表面上
+
+        - 从深度图得到实际物体的三角网格。
+            - 先用SFM得到每张图对应的相机参数
+            - 再用MVS计算深度图
+        - 把深度图反投影到三维空间得到三维点云
+        - 用POSSION 重建得到体素表达
+        - 再用matching cubes 提取出网格
+    - 3D Representations
+        - Point Cloud - 点云 - 一系列三维点
+        - Volume - 体素
+            - Occupancy volumn - 占据体素
+            - Signed Distance Function(SDF) Volume - 距离场体素
+                - SDF > 0 在形状边界以内
+                - SDF < 0 在形状边界以外
+                - 这里的distance是一个点到物体表面的距离，是连续的值，带符号的距离。
+        - Mesh - 网格
+            - 三角网格
+    - 3D surface reconstruction
+        - 泊松重建 - 从深度图到三维体素
+            - 首先将深度图转化为点云。
+            - 计算每个点的法向量：这个点附近点的分布方差最小的方向就是这个点的法向量
+            - 我们根据得到的法向构建0-1的体素,即用体素拟合点云，使得0-1交界的地方就是点云所在之处。
+                - 我们可以定义一个优化问题：优化变量就是每个体素的值，为0或1。
+                - 对于目标函数，我们可以这样思考：对于体素的边界，物体内部值为1，外部值为0，则该处的梯度就沿着表面的法向。而我们又已知法向，因此可以优化梯度与法向之间的Loss。
+                - Solved by Possion equation
+        - matching cubes
+            - 从体素表示中提取三维网格
+            - 寻找体素中有0和1转化的边，如果边的两个顶点值不同，说明这条边上有表面的顶点，如果是 occupancy 就定在中间，如果是 SDF 就有更加精细的插值方法，然后根据这些点的位置，连接这些点，就得到了表面的边。
+            - ![alt text](image-60.png)
+    - Texture matching 不考
+
+- class 9 深度学习
+    - 不用记住公式
+    - 多层感知机公式
+    ![alt text](image-62.png)
+    - Network architecture不考
+    - Model: 描述输入和输出之间的联系
+    - 回归：输出是实数
+    - 分类：输出是离散的标签
+    - 监督学习
+        - ![alt text](image-63.png)
+    - 线性分类器
+        - ![alt text](image-64.png)
+        - MSE 不能作为分类的损失函数
+            - 原因：标签是离散的而且输出的分数是实数
+        - 将标签转换为概率
+            - softmax函数
+        - 交叉熵损失函数
+    - 神经网络
+        - 非线性关系
+            - 使用激活函数
+        - 多层感知机
+        - neural networks – linear functions chained together and separated by non-linear activation functions
+            - Used to regress the function that maps input to output
+            - 用于回归将输入映射到输出的函数
+        - 全连接层
+            - Nodes are fully connected to the nodes in the previous layer
+    - 卷积神经网络
+    - 局部连接网络
+        - weight sharing
+        - Local connectivity + weight sharing = convolution!
+        - ![alt text](image-65.png)
+    - 卷积
+        - padding
+        - stride
+            - 卷积核移动的步长
+        ![alt text](image-68.png)
+    - 卷积层
+        - Number of filters = number of feature map
+        - 滤波器 (Filter)：是一个 三维 (3D) 的权重集合。一个滤波器由多个卷积核组成，其数量必须等于输入数据的通道数（Channel）。
+    - Convolution neural network(CNN)
+        - CNN is a sequence of convolution layers separated by activation functions
+        - CNN = a multi-layer neural network with convolution layers
+        - 感受野
+            - 影响的范围
+            - 1 + L^(k-1)
+        - 池化层
+            - combine outputs of a filter at different locations
+    - 神经网络的训练
+        - ![alt text](image-66.png)
+        - 反向传播
+            - ![alt text](image-67.png)
+        - SGD - Stochastic Gradient Descent - 随机梯度下降
+            - 随机梯度下降是一种优化算法，它在每次迭代时，只使用一小部分样本来计算梯度，而不是使用全部样本。
+    - 防止过拟合
+        - 交叉验证
+        - Dropout - 退火
+            - 在训练过程中随机丢弃一部分神经元的输出
+        - 正则化
+        - Batch Normalization - 批标准化
+            - 对于每一个小批量数据，BN 对每一层神经元的输入进行标准化处理。
+        - Early stopping - 早停
+        - Data augmentation - 数据增强
+
+- class 10 Recognition - 识别
+    - 任务具体在做什么，输出是什么？
+        - 代表性的方法是什么，记住名字即可。
+    - Semantic Segmentation 语义分割
+        - 给图像中的每一个像素点都打上一个类别的标签.
+        - 对图像的每一个像素点分类
+        - 输入： 一张普通的彩色照片
+        - 输出： 一张和原图一样大的“分类图”，每个像素的值代表它的类别。
+        - 代表性的方法
+            - FCN - Fully Convolutional Networks - 全卷积网络
+            - U-Net - 卷积神经网络的一种，在FCN的基础上做了优化
+            - Deep Lab - FCN + CRF(优化函数)
+        - 评估语义分割结果，我们使用Intersection-over-union(IoU)
+            - 计算两个集合的交集和并集的比值（groundtruth和prediction的交集/并集）
+    - Object Detection 目标检测
+        - 在图像中找到所有感兴趣的物体，确定它们的类别，并标出它们的具体位置
+            - 分类 + 定位
+        - 输入：RGB image
+        - 输出：a set of bounding boxes that denote objects 
+            - Bounding box 包含
+                - class label
+                - Location(x,y)
+                - size(w,h)
+        - 代表性的方法
+            - 双阶段方法 - 慢但是更精确
+                - 先提取出候选框
+                    - RPN
+                - 然后判断并优化
+                - R-CNN
+                - Fast R-CNN
+                - Faster R-CNN
+            - 单阶段方法 - 快 - 直接回归
+                - YOLO
+    - Instance Segmentation 实例分割
+        - 不仅要像目标检测那样框出每一个物体，还要像语义分割那样勾勒出每一个物体的像素轮廓，并且能够区分同一类别的不同个体。
+        - 检测目标检测框中的对象，并识别属于每个对象的像素（仅限物体）
+        - 代表性方法
+            - Faster R-CNN + additional head - Mask R-CNN
+        - 输出：分割出目标检测中bounding box框出的物体
+        - Panoptic Segmentation 全景分割
+            - 语义分割+实例分割
+            - 分割图像中的所有对象，并识别属于每个对象的像素（包括背景）
+            - 语义分割和实例分割的结合
+            - 语义分割中每个每个像素的值代表类别，而全景分割中每个像素的值代表属于哪个对象。
+    - Human pose estimation 人体姿态估计
+        - 定位人体的关键节点，并将这些点连接起来形成一个“数字骨架”，表现人体的姿态。
+        - Single human
+            - 用神经网络直接预测关键点的位置，但是这样不太准确
+            - 改进的方法使用热力图，每一个关键点对应一个热力图，好处是可以用全卷积网络来输出。
+        - Multiple humans
+            - Top-down
+                - Detect humans and detect keypoints in each bbox
+                - Example: Mask R-CNN
+            - Bottom-up:
+                - Detect keypoints and group keypoints to form humans
+                - Example: OpenPose
+    - Other tasks
+        - Optical Flow
+            - FlowNet
+        - Video classification - 视频分类
+            - 3D CNN
+
+- class 11 DL FOR 3D
+    - 不考
+
+- class 12 图像合成
+    - HDR
+        - 是什么，怎么做
+        - HDR High Dynamic Range Imaging 高动态范围成像
+        - HDR 既能捕捉亮处的细节，也能捕捉暗处的细节。
+        - Exposure - 曝光
+            - 给定场景下拍到的照片的亮度
+            - Exposure = Gain x Irradiance x Time
+            - Gain: 传感器的增益，由 ISO 控制,ISO是底片的感光度。
+            - Irradiance: 光照强度，由光圈 (aperture) 控制，一般就是 F 数，F 数越小，光圈越大，光照越强，景深越小
+            - Time: 曝光时间由快门速度控制
+        - 过亮或者过暗会导致没有细节。
+        - Dynamic range
+            - 一个场景中最亮地方和最暗地方的比值
+            - 真实世界具有很大的动态范围。但是相机的传感器只能覆盖很小的动态范围。传感器的动态范围不能覆盖真实场景的动态范围，这就是我们拍照不能兼顾明暗细节的原因。
+        - Idea
+            - 用不同的曝光时间拍多张图片，部分图像用较小的曝光时间，记录亮处的细节，另一部分图像用较长的曝光时间，记录暗处的细节。
+            - 最后，将所有图片合成在一起得到HDR图片。合成的步骤：For every pixel:
+                - Find valid pixels in each image - 这个像素值既不会太亮也不会太暗(0.05< pixel <0.95)，我们即认为它处于合理的区间。
+                - Weight valid pixel values appropriately  适当加权有效像素值 pixel value/t
+                - Form a new pixel value as the weighted average of valid pixel values  计算新的像素值，权重平均
+    - Deblur - 去模糊
+        - 是什么，怎么做
+        - 图像模糊的原因
+            - 失焦
+            - 运动模糊 - 在成像的过程中，相机或者物体移动。
+        - 我们用卷积来模拟图像模糊的过程
+            - H是卷积核，F是清晰图像，两者卷积后得到模糊图像G
+            - 所以要做的是去卷积
+        - Non-blind image deconvolution(NBID)
+            - 给定模糊的图像和卷积核，求解原图。
+            - Wiener Fliter
+                - 在去卷积的过程中，会乘上一个高通滤波器（低通滤波器的倒数）。所以去卷积我们是在放大高频信息，但与此同时也会相应放大高频噪声。
+                - 解决这一问题的方法就是调整卷积核。即做inverse fliter的同时抑制高频噪声。
+        - Deconvolution by optimization - 使用优化的方法
+            - 优化变量：清晰的图片
+            - 目标函数：清晰图像过卷积后与给定的模糊图像后的差别。用每个像素值差别的平方和来衡量。
+            - 需要一些先验信息(解的约束条件)来解决ill-posed问题
+                - 正则化项
+        - Blind Image Deconvolution(BID)
+            - 有模糊的图像，优化的变量变为卷积核和清晰图像
+                - 希望卷积核也是稀疏并且非负的。
+
+- 齐次坐标
+    - 将n维坐标转换维n+1维坐标
+    - ![alt text](image-56.png)
+
+![alt text](image-34.png)

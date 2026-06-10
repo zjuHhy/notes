@@ -1,0 +1,59 @@
+### 深度学习加速器 - Accelerator
+- 加速器的目标：提高算力，降低功耗
+    - 可以牺牲一部分可编程性
+- CPU 
+    - 5个流水线模块只有EXE模块是真正计算的
+    - CPU上的并行: SIMD
+- AI Processor 上的并行计算模块
+    - Cube
+    - Vector Unit
+    - Scalar Unit/ AGU/ Mask Gen
+- 简化控制模块
+    - 并没有注重指令之间的并行性
+    - 多instruction queue管理指令
+        - Scalar/Vector/Cube/MTE 有单独的instruction queue
+    - 每个instruction queue顺序issue
+        - 并没有特别优化instruction的并行
+- Global buffer
+    ![alt text](image.png)
+    - 存储数据的设备
+    - transistor
+        - 晶体管
+    - capacitor
+        - 电容器
+    - Flip-Flop 触发器
+        -  最快，最贵
+        - 用晶体管构成的存储1 bit的电路，是寄存器、SRAM 单元的基础。
+    - SRAM - Static RAM - Cache - 静态随机存取存储器
+        - What is cache?
+        - Generally,any structure taht "memorizes" frequently used results to avoid repeating the long-latency operations required to reproduce the results from scratch, e.g. a web cache
+        - 相对快，贵
+    - DRAM - Dynamic RAM - 内存
+        - 读取时会对内容造成伤害，读取次数多了之后就会需要 refresh
+        - 慢，且便宜
+    - Flash Memory
+        - 最慢，最偏移
+        - 存储越多，伤害越大，寿命有限
+    - Global Buffer
+        - Manual Control & High Performance
+        - 分块使用，降低单位内存访问的功耗
+    - 比较
+        - cache 能耗高，芯片中面积大，自动管理
+        - buffer 能耗低，芯片中面积小，手动管理
+- 量化
+    - 为什么低精度是可行的？
+        - 分类（比如说 logits > 0.5 就可以判定为猫），不需要太精确的数值
+    - TPU - INT8
+    - Ascend - INT8
+    - 特定的硬件设计对低精度有完备的指令支持和优化
+    - bit-serial multiplier - BSM
+        - 位串行乘法器
+        - 4321(Bit-Serial S) x 0020(Bit-Parallel P)
+        - 用时间换取硬件资源的数字乘法实现方式，每个时钟周期只处理一位数据，通过多个时钟周期逐步计算出两个二进制数的乘积。
+        - 算法本质就是我们手算二进制乘法的过程：根据乘数的每一位是 0 还是 1，决定是否累加被乘数，然后移位，循环往复。
+        - 位串行乘法器就是用几十个时钟周期的处理时间，换回了近乎一个加法器级别的硬件成本
+- 专用的编程语言
+    - CPU编程：程序员不需要显示管理数据转移
+    - AI accelerator 编程：程序员需要显式管理数据转移
+        - 编程难，高性能
+        - 一般由厂商提供算子库，用户直接调库
